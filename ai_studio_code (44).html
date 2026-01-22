@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Likoé - Discord Music Bot</title>
+    <link rel="icon" href="https://cdn.discordapp.com/avatars/1455059224047521864/31b149f7bcd1ff9827228bf90654fb33.png?size=2048" type="image/png">
+    <meta name="theme-color" content="#ff8ac8">
+
+    <!-- Open Graph / Embed Metadata -->
+    <meta property="og:title" content="Likoé - Premium Discord Music Bot">
+    <meta property="og:description" content="High-quality music playback with advanced effects, powerful moderation, and fun commands. Invite Likoé to your server today!">
+    <meta property="og:image" content="https://cdn.discordapp.com/avatars/1455059224047521864/31b149f7bcd1ff9827228bf90654fb33.png?size=512">
+    <meta property="og:url" content="https://likoe.netlify.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Likoé">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Likoé - Premium Discord Music Bot">
+    <meta name="twitter:description" content="High-quality music playback with advanced effects, powerful moderation, and fun commands. Invite Likoé to your server today!">
+    <meta name="twitter:image" content="https://cdn.discordapp.com/avatars/1455059224047521864/31b149f7bcd1ff9827228bf90654fb33.png?size=512">
+
+    <style>
+        :root {
+            --bg-primary: #0f0f0f;
+            --bg-secondary: #111111;
+            --bg-card: #121212;
+            --accent: #ff8ac8;
+            --accent-hover: #ffb3e0;
+            --crystal-main: #ff8ac8;
+            --crystal-glow: #ffd1ed;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border: #252525;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            touch-action: pan-x pan-y;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+        }
+
+        /* --- PERFECT ROUTE STYLING --- */
+        .section {
+            scroll-margin-top: 40px;
+            transition: border 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Highlight section when navigated directly via #terms or #policy */
+        .section:target {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 25px rgba(255, 138, 200, 0.25);
+            animation: highlightGlow 2s ease-out;
+        }
+
+        @keyframes highlightGlow {
+            0% { background: rgba(255, 138, 200, 0.15); }
+            100% { background: var(--bg-card); }
+        }
+        /* ---------------------------- */
+
+        .crystal {
+            position: absolute;
+            width: 14px;
+            height: 16px;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: snowfall linear infinite;
+            will-change: transform;
+        }
+
+        .crystal::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--crystal-main), var(--crystal-glow));
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            box-shadow: 0 0 8px var(--crystal-glow);
+        }
+
+        @keyframes snowfall {
+            from { transform: translateY(-100vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            to { transform: translateY(110vh) translateX(var(--drift)) rotate(360deg); opacity: 0; }
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 50px;
+        }
+
+        .bot-icon {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid var(--accent);
+            box-shadow: 0 0 40px rgba(255,138,200,0.5);
+            transition: transform 0.4s ease;
+        }
+
+        .bot-icon:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 20px 0 10px;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            font-weight: 300;
+        }
+
+        .invite-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), #ff6ab8);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 19px;
+            box-shadow: 0 8px 24px rgba(255,138,200,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .invite-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(255,138,200,0.5);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .section {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        h2 {
+            font-size: 32px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 28px;
+        }
+
+        .feature-card {
+            background: rgba(18,18,18,0.7);
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            background: rgba(20,20,20,0.9);
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px rgba(255,138,200,0.2);
+        }
+
+        .feature-card h3 {
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .credits {
+            background: linear-gradient(135deg, rgba(18,18,18,0.8), rgba(15,15,15,0.9));
+        }
+
+        .role {
+            color: var(--accent);
+            font-size: 22px;
+            font-weight: 600;
+            margin: 28px 0 16px;
+        }
+
+        .credit-person {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(20,20,20,0.4);
+            border-radius: 14px;
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .credit-person:hover {
+            background: rgba(255,138,200,0.1);
+            border: 1px solid var(--accent);
+        }
+
+        .credit-person img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+        }
+
+        .credit-info h4 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .credit-info p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .commands-section {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        .command-category {
+            margin-bottom: 36px;
+        }
+
+        .command-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .command-category h3 {
+            color: var(--accent);
+            font-size: 26px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji {
+            display: inline-block;
+            width: 1.1em;
+            height: 1.1em;
+            vertical-align: middle;
+        }
+
+        .emoji-music { background: radial-gradient(circle, #4facfe 0%, #00f2fe 100%); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: relative; }
+        .emoji-music::before, .emoji-music::after { content: ''; position: absolute; width: 30%; height: 80%; background: white; border-radius: 50%; top: 10%; }
+        .emoji-music::before { left: 20%; }
+        .emoji-music::after { right: 20%; }
+
+        .emoji-tool { background: #ff9a00; border-radius: 8px; position: relative; }
+        .emoji-tool::before { content: ''; position: absolute; width: 60%; height: 30%; background: #ffd000; top: 15%; left: 20%; border-radius: 4px; }
+        .emoji-tool::after { content: ''; position: absolute; width: 20%; height: 70%; background: #ccc; bottom: 0; left: 40%; transform: translateX(-50%); }
+
+        .emoji-fun { background: #ffeb3b; border-radius: 50%; position: relative; }
+        .emoji-fun::before { content: ''; position: absolute; width: 20%; height: 20%; background: #333; border-radius: 50%; top: 25%; left: 25%; box-shadow: 35% 0 0 #333; }
+        .emoji-fun::after { content: ''; position: absolute; width: 50%; height: 20%; border: 5px solid #333; border-top: none; border-radius: 0 0 50% 50%; bottom: 20%; left: 25%; }
+
+        .emoji-info { background: #2196f3; border-radius: 50%; position: relative; font-weight: bold; font-size: 1.3em; text-align: center; line-height: 1.1em; color: white; }
+        .emoji-info::after { content: 'i'; }
+
+        .command-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .command-item {
+            background: rgba(18,18,18,0.6);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .command-item:hover {
+            background: rgba(20,20,20,0.8);
+            transform: translateX(6px);
+        }
+
+        .command-name {
+            font-family: monospace;
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        .command-desc {
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .opensource-section {
+            background: linear-gradient(135deg, rgba(18,18,18,0.8), rgba(15,15,15,0.9));
+            border-radius: 18px;
+            padding: 32px;
+            margin-bottom: 32px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+            text-align: center;
+        }
+
+        .opensource-section p {
+            font-size: 18px;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .opensource-section a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .opensource-section a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .policy-content {
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .policy-content h3 {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+        .policy-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        .policy-content li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 36px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 50px 16px 40px; }
+            .bot-icon { width: 110px; height: 110px; }
+            h1 { font-size: 38px; }
+            .tagline { font-size: 18px; }
+            .invite-btn { padding: 12px 32px; font-size: 18px; }
+            .section, .commands-section, .opensource-section { padding: 24px; margin-bottom: 24px; }
+            h2 { font-size: 28px; }
+            .features { grid-template-columns: 1fr; }
+            .command-list { grid-template-columns: 1fr; }
+            .command-category h3 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // Crystal Snowflake Animation Logic
+        function createCrystal() {
+            const c = document.createElement('div');
+            c.className = 'crystal';
+            const size = Math.random() * 6 + 10;
+            c.style.width = size + 'px';
+            c.style.height = (size * 1.15) + 'px';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.animationDuration = Math.random() * 10 + 15 + 's';
+            c.style.animationDelay = Math.random() * 8 + 's';
+            const drift = Math.random() * 100 - 50;
+            c.style.setProperty('--drift', drift + 'px');
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 30000);
+        }
+
+        setInterval(createCrystal, 300);
+        for (let i = 0; i < 15; i++) setTimeout(createCrystal, i * 200);
+
+        // PERFECT ROUTING LOGIC
+        function handleRouting() {
+            const hash = window.location.hash.toLowerCase();
+            if (hash === '#terms' || hash === '#policy') {
+                const target = document.querySelector(hash);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Run when page loads or when hash changes
+        window.addEventListener('load', handleRouting);
+        window.addEventListener('hashchange', handleRouting);
+
+        // Disable standard browser zoom keys
+        document.addEventListener('gesturestart', e => e.preventDefault());
+        document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && ['=', '-', '0'].includes(e.key)) e.preventDefault();
+        });
+    </script>
+
+    <header>
+        <img src="https://cdn.discordapp.com/avatars/1455059224047521864/31b149f7bcd1ff9827228bf90654fb33.png?size=2048" alt="Likoé Bot Icon" class="bot-icon" loading="lazy">
+        <h1>Likoé</h1>
+        <p class="tagline">Premium Music Experience with Advanced Effects & Moderation</p>
+        <a href="https://discord.com/oauth2/authorize?client_id=1455059224047521864" target="_blank" class="invite-btn">Invite Likoé</a>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>About Likoé</h2>
+            <p>Likoé is a modern, high-performance Discord music bot built for seamless audio playback, stunning sound effects, powerful moderation tools, and endless entertainment.</p>
+        </div>
+
+        <div class="section">
+            <h2>Key Features</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Premium Audio Quality</h3>
+                    <p>Crystal-clear playback with low latency streaming.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Advanced Effects</h3>
+                    <p>8D Audio, Karaoke, Tremolo, Vibrato, Distortion & more.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Full Moderation</h3>
+                    <p>Kick, Ban, Timeout, Purge, Mass Actions, Tickets.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Fun Commands</h3>
+                    <p>Memes, Animals, Coin Flip, Dice Roll & More.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section credits">
+            <h2>Important Credits</h2>
+            <div class="role">BOT OWNER</div>
+            <div class="credit-person">
+                <img src="https://cdn.discordapp.com/avatars/1128224174587002941/c69604d1d89afcb1e6ab9b52092021d2.png?size=2048" alt="ALLAY XD" loading="lazy">
+                <div class="credit-info">
+                    <h4>ALLAY XD</h4>
+                    <p>@allay_gaming_5m</p>
+                </div>
+            </div>
+            <div class="role">CORE DEVELOPER</div>
+            <div class="credit-person">
+                <img src="https://cdn.discordapp.com/avatars/1272113262455951464/0d0f6666ac3002b68e5b7fc18c9df221.png?size=2048" alt="swayam" loading="lazy">
+                <div class="credit-info">
+                    <h4>swayam</h4>
+                    <p>@_swayam25</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section commands-section">
+            <h2>Commands</h2>
+            <p style="color:var(--text-secondary);margin-bottom:36px;">All slash commands – easy to use!</p>
+
+            <div class="command-category">
+                <h3><span class="emoji emoji-music"></span> Music Commands</h3>
+                <div class="command-list">
+                    <div class="command-item"><div class="command-name">/play</div><div class="command-desc">Play a track or playlist</div></div>
+                    <div class="command-item"><div class="command-name">/now-playing</div><div class="command-desc">Show current track</div></div>
+                    <div class="command-item"><div class="command-name">/queue</div><div class="command-desc">View queue</div></div>
+                    <div class="command-item"><div class="command-name">/skip</div><div class="command-desc">Skip current track</div></div>
+                    <div class="command-item"><div class="command-name">/pause /resume</div><div class="command-desc">Control playback</div></div>
+                    <div class="command-item"><div class="command-name">/volume</div><div class="command-desc">Adjust volume (1-100)</div></div>
+                    <div class="command-item"><div class="command-name">/loop</div><div class="command-desc">Loop queue</div></div>
+                    <div class="command-item"><div class="command-name">/eq karaoke</div><div class="command-desc">Karaoke mode</div></div>
+                    <div class="command-item"><div class="command-name">/eq rotation</div><div class="command-desc">8D audio effect</div></div>
+                </div>
+            </div>
+
+            <div class="command-category">
+                <h3><span class="emoji emoji-tool"></span> Moderation Commands</h3>
+                <div class="command-list">
+                    <div class="command-item"><div class="command-name">/kick</div><div class="command-desc">Kick a user</div></div>
+                    <div class="command-item"><div class="command-name">/ban</div><div class="command-desc">Ban a user</div></div>
+                    <div class="command-item"><div class="command-name">/timeout</div><div class="command-desc">Timeout a user</div></div>
+                    <div class="command-item"><div class="command-name">/purge</div><div class="command-desc">Delete messages</div></div>
+                    <div class="command-item"><div class="command-name">/lock /unlock</div><div class="command-desc">Channel lock</div></div>
+                    <div class="command-item"><div class="command-name">/mass kick</div><div class="command-desc">Mass kick users</div></div>
+                </div>
+            </div>
+
+            <div class="command-category">
+                <h3><span class="emoji emoji-fun"></span> Fun Commands</h3>
+                <div class="command-list">
+                    <div class="command-item"><div class="command-name">/coinflip</div><div class="command-desc">Flip a coin</div></div>
+                    <div class="command-item"><div class="command-name">/roll</div><div class="command-desc">Roll dice</div></div>
+                    <div class="command-item"><div class="command-name">/dog /cat</div><div class="command-desc">Cute animal pics</div></div>
+                    <div class="command-item"><div class="command-name">/meme</div><div class="command-desc">Random meme</div></div>
+                </div>
+            </div>
+            <div class="command-category">
+                <h3><span class="emoji emoji-info"></span> Info Commands</h3>
+                <div class="command-list">
+                    <div class="command-item"><div class="command-name">/ping</div><div class="command-desc">Bot latency</div></div>
+                    <div class="command-item"><div class="command-name">/uptime</div><div class="command-desc">Bot uptime</div></div>
+                    <a href="#terms" class="command-item"><div class="command-name">/terms</div><div class="command-desc">View Terms of Service</div></a>
+                    <a href="#policy" class="command-item"><div class="command-name">/policy</div><div class="command-desc">View Privacy Policy</div></a>
+                    <div class="command-item"><div class="command-name">/info user</div><div class="command-desc">User info</div></div>
+                    <div class="command-item"><div class="command-name">/info server</div><div class="command-desc">Server info</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROUTE: TERMS OF SERVICE -->
+        <div class="section" id="terms">
+            <h2>Terms of Service</h2>
+            <div class="policy-content">
+                <p>By using Likoé, you agree to the following terms:</p>
+                <h3>1. Acceptance</h3>
+                <p>By adding Likoé to your server, you accept these terms. If you do not agree, please remove the bot from your server immediately.</p>
+                <h3>2. Usage</h3>
+                <ul>
+                    <li>You may not use Likoé to violate Discord's ToS.</li>
+                    <li>Attempting to exploit, crash, or bypass bot limitations is strictly prohibited.</li>
+                    <li>The bot is provided "as-is" without any warranties of uptime or performance.</li>
+                </ul>
+                <h3>3. Limitation of Liability</h3>
+                <p>The developers are not responsible for any damage or data loss caused by the use of the bot.</p>
+            </div>
+        </div>
+
+        <!-- ROUTE: PRIVACY POLICY -->
+        <div class="section" id="policy">
+            <h2>Privacy Policy</h2>
+            <div class="policy-content">
+                <p>Likoé values your privacy above all else.</p>
+                <h3>1. Data Storage</h3>
+                <p><strong>We do not store any user or server data.</strong> Likoé does not use a persistent database to track your personal information, messages, or history.</p>
+                <h3>2. Real-time Processing</h3>
+                <p>All data processed by Likoé is handled in real-time memory and is immediately discarded after the request is fulfilled or the bot session ends.</p>
+                <h3>3. No Data Sharing</h3>
+                <p>Since we never store any data, we have nothing to sell, share, or trade with third parties. Your server's activities remain private.</p>
+                <h3>4. Third-Party Services</h3>
+                <p>Likoé may use third-party APIs (like Spotify or SoundCloud) to fetch music. These services only receive the name of the song you are searching for.</p>
+            </div>
+        </div>
+
+        <div class="section opensource-section">
+            <p>Thanks to Swayam's open-source <a href="https://github.com/swayam25/Square-Bot" target="_blank">Square Bot's</a> code which is used as Likoé's foundation 💗</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Likoé • Made with passion • <a href="#terms">ToS</a> • <a href="#policy">Privacy</a></p>
+    </footer>
+</body>
+</html>
